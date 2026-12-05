@@ -1,80 +1,130 @@
-# Linux BBR / BBRv3 一键加速脚本 · bbr-script
+# Linux BBR / BBRv3 一键加速脚本 (XanMod 内核 & TCP 网络优化)
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![System](https://img.shields.io/badge/system-Debian%20|%20Ubuntu%20|%20Rocky%20|%20AlmaLinux%20|%20CentOS-orange.svg)
+[![GitHub Stars](https://img.shields.io/github/stars/adsorgcn/bbr-script?style=flat-square&logo=github)](https://github.com/adsorgcn/bbr-script/stargazers)
+[![Latest Release](https://img.shields.io/github/v/release/adsorgcn/bbr-script?style=flat-square&color=blue)](https://github.com/adsorgcn/bbr-script/releases)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/adsorgcn/bbr-script/auto-release.yml?branch=main&style=flat-square&label=CI)](https://github.com/adsorgcn/bbr-script/actions)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
+[![OS](https://img.shields.io/badge/Linux-Debian%20|%20Ubuntu%20|%20Rocky%20|%20AlmaLinux%20|%20CentOS-orange?style=flat-square)](#系统兼容矩阵)
 
-**原生 BBR 极速开启 · XanMod BBRv3 一键安装 · 内存自适应 TCP 调优 · 国内外源智能分流**
+**30 秒开启 Linux 原生 BBR · 一键安装官方 XanMod BBRv3 内核 · 内存自适应 TCP 调优 · 国内外源自动分流**
 
-中文说明 · [English Documentation](./README_EN.md)
+**中文文档** · **[English Documentation](./README_EN.md)**
 
 </div>
 
----
-
-## 核心特性（v2.0.0）
-
-- **BBR 与 XanMod BBRv3 双轨支持**：4.9+ 内核秒开原生 BBR；Debian / Ubuntu `x86_64` 支持自动识别 CPU 微架构（`x64v1 / v2 / v3`）一键安装官方 XanMod `BBRv3` 内核。
-- **按物理内存自适应 TCP 缓冲区**：自动读取机器内存分级配置 `rmem_max / wmem_max`（`<1GB` 配 `16MB` 防爆内存，`1-4GB` 配 `32MB`，`>=4GB` 配 `64MB` 跑满万兆跨洋带宽），告别一刀切硬编码。
-- **国内外节点智能分流**：海外 VPS 保持官方高速 CDN 软件源，绝不强改国内源导致反向减速；国内机器自动匹配阿里云高速镜像，完整兼容 Ubuntu 24.04+ DEB822（`ubuntu.sources`）与 ARM64 `ubuntu-ports`。
-- **全面兼容现代企业级 Linux**：原生支持 Rocky Linux 8/9、AlmaLinux 8/9、Oracle Linux 8/9、RHEL 8/9、Fedora 及 Debian 9-13 / Ubuntu 18.04-24.04。
-- **自动化与 AI Agent 友好**：新增 `--auto` 无人值守模式、`--bbrv3` 直装模式、`-e` 英文界面以及 `--json` 机器可读状态输出（免 root 可查）。
+<p align="center">
+  <img src="./assets/terminal-preview.png" alt="Linux BBR and XanMod BBRv3 One-Click Script Preview" width="880" />
+</p>
 
 ---
 
-## 快速开始
+## 一键运行命令
 
-### 1. 交互式菜单（默认推荐）
+**交互式菜单（自动检测内核与依赖，新手直接跑这条）：**
 
 ```bash
 bash <(curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh)
 ```
 
-英文交互界面：
+备用 `wget` 命令：
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh) --en
+wget -O newbbr.sh https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh && sudo bash newbbr.sh
 ```
 
-### 2. 无人值守一键开启（适合批量装机 / Cloud-Init / AI Agent）
+**无人值守与自动化命令（适合批量装机、Cloud-Init 与 AI Agent）：**
 
 ```bash
-# 自动启用原生 BBR + 内存自适应 TCP 栈调优
+# 一键静默开启原生 BBR + 内存自适应 TCP 调优（不弹交互确认）
 curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | sudo bash -s -- --auto
 
-# Debian / Ubuntu x86_64 一键无人值守安装 XanMod BBRv3 内核
+# Debian / Ubuntu (x86_64) 自动识别 CPU 指令集一键安装官方 XanMod BBRv3 内核
 curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | sudo bash -s -- --bbrv3
 
-# 输出 JSON 状态供巡检脚本或 AI Agent 读取（无需 root）
+# 免 root 输出结构化 JSON 状态（供巡检脚本或 AI Agent 直接读取）
 curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | bash -s -- --json
 ```
 
 ---
 
-## 系统支持矩阵
+## 为什么换掉几年前的老 BBR 脚本？
 
-| 发行版 | 支持版本 | 原生 BBR | XanMod BBRv3 |
-|--------|----------|----------|--------------|
-| **Debian** | 10 / 11 / 12 / 13 | 支持 | 支持 (`x86_64`) |
-| **Ubuntu** | 18.04 / 20.04 / 22.04 / 24.04 | 支持 | 支持 (`x86_64`) |
-| **Rocky / AlmaLinux / RHEL** | 8 / 9 | 原生内置直开 | 使用发行版内核 |
-| **CentOS** | 7 / 8 | 自动修复 Vault 源支持 | 不建议在停服系统安装 |
+市面上流传多年的老版加速脚本大多停留在 CentOS 7 和 Ubuntu 18.04 时代，在 2026 年的新系统上经常踩坑。下面直接对比核心差异：
+
+| 对比维度 | 传统老旧 BBR 脚本 | `adsorgcn/bbr-script` v2.0 |
+|---------|-------------------|----------------------------|
+| **BBRv3 支持** | 仅老版 BBRv1 或早已断更的魔改内核包 | 直连 **XanMod 官方源**，自动按 CPU 指令集（`x64v1/v2/v3`）装好 **BBRv3** |
+| **TCP 缓冲区大小** | 全场写死固定值，512M 小鸡易爆内存，万兆大水管又跑不满 | 读取物理内存自动分级（`16MB` / `32MB` / `64MB`）并开启 `tcp_mtu_probing` |
+| **海外服务器软件源** | 升级内核时无脑把软件源改成国内镜像，海外机器绕地球拉包慢到卡死 | 自动按节点位置分流：海外走官方 CDN 源，国内走阿里云镜像 |
+| **新系统兼容性** | 不认 Ubuntu 24.04 DEB822 新源，碰到 Rocky / AlmaLinux 9 直接报错退出 | 原生兼容 **Ubuntu 24.04 `ubuntu.sources`**、ARM64 及 **Rocky / AlmaLinux 8 & 9** |
+| **Agent 与脚本集成** | 纯交互死循环，自动化调用必卡住 | 支持 `--auto`、`--bbrv3`、`--status`、`--en` 与免权限 `--json` 输出 |
+
+---
+
+## 系统兼容矩阵
+
+| Linux 发行版 | 支持版本 | 原生 BBR (`fq + bbr`) | XanMod `BBRv3` 内核 |
+|--------------|----------|-----------------------|---------------------|
+| **Debian** | 10 / 11 / 12 / 13 | 原生秒开 | 支持 (`x86_64` 自动识别 `v1/v2/v3`) |
+| **Ubuntu** | 18.04 / 20.04 / 22.04 / 24.04 | 原生秒开 | 支持 (`x86_64` 自动识别 `v1/v2/v3`) |
+| **Rocky Linux / AlmaLinux / RHEL** | 8 / 9 | 原生内置直开 | 保持企业级稳定内核 |
+| **Oracle Linux / Fedora** | 8 / 9 / 38+ | 原生内置直开 | 保持发行版内核 |
+| **CentOS（停服归档）** | 7 / 8 | 自动修复 Vault 源后开启 | 不建议在停服系统更换 |
+
+> **虚拟化说明**：完整支持 KVM、Xen、VMware、Hyper-V 及独立物理机；OpenVZ / LXC 容器共享宿主机内核，不支持在容器内自行更换内核。
 
 ---
 
-## 更新日志
+## 命令行参数一览
 
-### v2.0.0 (2026-12-05)
-- 新增 **XanMod BBRv3** 一键安装选项（自动检测 CPU `x86-64-v1/v2/v3` 指令集层级并预置开机自动启用配置）。
-- 新增按机器物理内存自动分级计算 `rmem_max / wmem_max` 与 `tcp_mtu_probing=1` 跨国链路调优。
-- 修复海外服务器升级内核时被强制替换为国内阿里云软件源导致下载缓慢的问题，改为按地区自动分流，并兼容 Ubuntu 24.04 DEB822 格式与 ARM64 架构源。
-- 修复 Rocky Linux 8/9、AlmaLinux 8/9 被旧逻辑误拦的问题，识别原生内核直接秒开 BBR；移除已失效的阿里云 `elrepo-release-7` 死链。
-- 新增 `--auto`、`--bbrv3`、`--status`、`--json`、`--en` 命令行参数，并接入 GitHub Actions 语法门禁与自动发版流水线。
+| 参数 | 作用说明 | 是否需要 root |
+|------|----------|---------------|
+| *(无参数)* | 进入可视化交互菜单（若已开启 BBR 会自动展示状态并支持按 `m` 进菜单升 BBRv3） | 是 |
+| `-a`, `--auto`, `-y` | 无人值守开启原生 BBR 并写入内存自适应 `/etc/sysctl.d/99-bbr.conf` | 是 |
+| `--bbrv3` | 在 Debian / Ubuntu `x86_64` 上无人值守安装官方 XanMod BBRv3 内核 | 是 |
+| `-s`, `--status` | 查看当前内核、队列算法（`fq`）、拥塞控制算法与 BBR 代际（`v1/v3`） | 否 |
+| `-j`, `--json` | 输出标准 JSON 格式状态，方便自动化运维与 AI Agent 巡检 | 否 |
+| `-e`, `--en` | 切换纯英文终端界面 | 视操作而定 |
 
 ---
+
+## 常见问题（FAQ）
+
+<details>
+<summary><b>1. 原生 BBR（v1）和 XanMod BBRv3 怎么选？</b></summary>
+
+日常建站、轻量代理或 ARM64 机器，直接选菜单 `1`（或 `--auto`）开启 Linux 内核自带的原生 BBR 配合自适应缓冲区，零重启、30 秒生效，稳定性最高。如果是跨太平洋高延迟、晚高峰存在丢包的国际大带宽线路（Debian / Ubuntu `x86_64`），选菜单 `6`（或 `--bbrv3`）装官方 XanMod 内核并重启，高丢包下的吞吐恢复更快。
+</details>
+
+<details>
+<summary><b>2. 开启 BBR 或重启后怎么验证是否真正生效？</b></summary>
+
+直接运行 `sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc`，返回 `bbr` 和 `fq` 即已生效；如果装了 XanMod 内核，运行 `modinfo tcp_bbr | grep version` 可以看到 `version: 3`，或者直接跑本脚本的 `--status` / `--json` 参数一键查看。
+</details>
+
+<details>
+<summary><b>3. Rocky Linux 9 / AlmaLinux 9 需要升级内核才能开 BBR 吗？</b></summary>
+
+不需要。Rocky / AlmaLinux 8（`4.18` 内核）与 9（`5.14` 内核）均已原生内置 `tcp_bbr` 模块，直接运行本脚本选 `1` 或 `--auto` 即可加载模块并完成网络栈调优，无需冒险替换第三方内核。
+</details>
+
+---
+
+## 新购 VPS 开荒黄金搭档
+
+买完新服务器通常只需跑两步：先验明 IP 真身与回程线路，再开启 BBR 跑满带宽：
+
+* **[adsorgcn/vpscheck](https://github.com/adsorgcn/vpscheck)**：VPS 全能验机脚本，一键检测 **ChatGPT / Claude Code / Cursor / Grok / Netflix** 解锁、IP 住宅纯净度与欺诈分、电信 `CN2 GIA` / 联通 `9929` / 移动 `CMI` 五网回程路由及硬件跑分。
+* **[ilang-ai/autocode](https://github.com/ilang-ai/autocode)**：从一句话需求到代码测试与安全部署全自动闭环的开源开发套件。
+
+---
+
+## Star 增长趋势
+
+[![Star History Chart](https://api.star-history.com/svg?repos=adsorgcn/bbr-script&type=Date)](https://star-history.com/#adsorgcn/bbr-script&Date)
 
 ## 开源协议
 
-MIT License · [adsorgcn/bbr-script](https://github.com/adsorgcn/bbr-script)
+本项目基于 [MIT License](./LICENSE) 开源发布。觉得好用欢迎点一颗 **Star** 收藏备用。

@@ -1,25 +1,21 @@
-# bbr-script · Linux BBR & BBRv3 One-Command Optimizer
+# Linux BBR & XanMod BBRv3 One-Click Optimizer (`bbr-script`)
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Debian%20|%20Ubuntu%20|%20Rocky%20|%20AlmaLinux%20|%20RHEL-orange.svg)
+[![GitHub Stars](https://img.shields.io/github/stars/adsorgcn/bbr-script?style=flat-square&logo=github)](https://github.com/adsorgcn/bbr-script/stargazers)
+[![Latest Release](https://img.shields.io/github/v/release/adsorgcn/bbr-script?style=flat-square&color=blue)](https://github.com/adsorgcn/bbr-script/releases)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/adsorgcn/bbr-script/auto-release.yml?branch=main&style=flat-square&label=CI)](https://github.com/adsorgcn/bbr-script/actions)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
 
-**Native BBR · XanMod BBRv3 Auto-Installer · RAM-Adaptive TCP Stack · Agent-Ready JSON CLI**
+**Enable Native Linux BBR in 10s · One-Click Official XanMod BBRv3 Kernel · RAM-Adaptive TCP Stack · JSON CLI**
 
-[中文文档](./README.md) · English Documentation
+**[中文文档](./README.md)** · **English Documentation**
 
 </div>
 
----
-
-## Highlights (v2.0.0)
-
-- **Native BBR & XanMod BBRv3**: Enables native Linux BBR in seconds, or installs the official XanMod `BBRv3` kernel on Debian/Ubuntu `x86_64` with automatic CPU microarchitecture detection (`x64v1 / v2 / v3`).
-- **RAM-Adaptive BDP Buffers**: Dynamically scales `rmem_max`, `wmem_max`, `tcp_rmem`, and `tcp_wmem` (`16MB` / `32MB` / `64MB`) based on physical RAM so small instances stay safe while 10Gbps transoceanic links reach full throughput.
-- **Geo-Aware Upstream Mirrors**: Keeps official fast CDN repositories on global servers while routing Mainland China nodes to local mirrors automatically, supporting Ubuntu 24.04+ DEB822 `ubuntu.sources` and `arm64`.
-- **Unattended & AI-Agent Ready**: Ships `--auto`, `--bbrv3`, `--status`, `--en`, and `--json` flags for Ansible, Cloud-Init, and autonomous DevOps agents.
+<p align="center">
+  <img src="./assets/terminal-preview.png" alt="bbr-script terminal preview" width="880" />
+</p>
 
 ---
 
@@ -29,10 +25,10 @@
 # Interactive English menu
 bash <(curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh) --en
 
-# Unattended native BBR + adaptive sysctl tuning
+# Unattended native BBR + RAM-adaptive TCP sysctl tuning (Ansible / Cloud-Init ready)
 curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | sudo bash -s -- --en --auto
 
-# Unattended XanMod BBRv3 kernel installation (Debian/Ubuntu x86_64)
+# Unattended official XanMod BBRv3 kernel install on Debian / Ubuntu x86_64
 curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | sudo bash -s -- --en --bbrv3
 
 # Machine-readable JSON telemetry (no root required)
@@ -41,6 +37,29 @@ curl -sL https://raw.githubusercontent.com/adsorgcn/bbr-script/main/newbbr.sh | 
 
 ---
 
+## Why `bbr-script` v2.0 over Legacy Scripts?
+
+| Feature | Legacy `bbr.sh` / `Linux-NetSpeed` | `adsorgcn/bbr-script` v2.0 |
+|---------|------------------------------------|----------------------------|
+| **BBRv3 Support** | Stuck on BBRv1 or unmaintained custom `.deb` builds | Official **XanMod APT repository** with auto CPU level (`x64v1/v2/v3`) detection |
+| **TCP Buffer Sizing** | Hardcoded static values that starve 10Gbps links or OOM 512MB instances | Scales `rmem_max / wmem_max` (`16MB` / `32MB` / `64MB`) dynamically from `/proc/meminfo` |
+| **Global Mirror Safety** | Overwrites overseas APT sources with China mirrors | Geo-aware routing keeps fast upstream CDN mirrors outside Mainland China |
+| **Modern Distros** | Breaks on Ubuntu 24.04 DEB822 and Rocky / AlmaLinux 9 | Full support for **Ubuntu 24.04 `ubuntu.sources`**, ARM64, and **Rocky / AlmaLinux 8 & 9** |
+| **Automation & Agents** | Interactive prompts block automated provisioning | First-class `--auto`, `--bbrv3`, `--status`, `--en`, and `--json` flags |
+
+---
+
+## Companion Toolkits
+
+* **[adsorgcn/vpscheck](https://github.com/adsorgcn/vpscheck)**: All-in-one Linux VPS benchmark, AI coding agent unlock checker (ChatGPT, Claude Code, Cursor, Grok, Gemini), IP purity/rDNS risk scorer, and 5-ISP China return route tracer.
+* **[ilang-ai/autocode](https://github.com/ilang-ai/autocode)**: Spec-driven autonomous coding and deployment suite powered by deterministic iLang v5.0 judgment.
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=adsorgcn/bbr-script&type=Date)](https://star-history.com/#adsorgcn/bbr-script&Date)
+
 ## License
 
-MIT License · [adsorgcn/bbr-script](https://github.com/adsorgcn/bbr-script)
+Released under the [MIT License](./LICENSE).
